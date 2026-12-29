@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&display=swap");
+
+:root {
+  --nav-h: 56px;
+  /* Colores por defecto; el tema elegido los reemplaza */
+  --nv-bg: #0a1421;
+  --nv-fg: #e7f3f7;
+  --nv-accent: #4b92f4;
+}
+
+.nav-corporate {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  height: var(--nav-h);
+  padding: 0 max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-left));
+  font: 500 17px/1 "Funnel Display", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.nav-corporate {
+  color: var(--nv-fg);
+  background: var(--nv-bg);
+}
+
+/* Sobre la portada no corta el dibujo de fondo */
+.nav-corporate.is-home {
+  background: transparent;
+}
+
+.nav-corporate.is-admin {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.nav-corporate-links {
+  display: flex;
+  flex: 1;
+  gap: clamp(20px, 2.6vw, 40px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-corporate-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-corporate-link {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-corporate.is-admin .nav-corporate-link:not(.is-active) {
+  color: color-mix(in srgb, var(--nv-fg) 68%, transparent);
+}
+
+.nav-corporate-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--nv-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-corporate-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-corporate-session {
+  margin-left: auto;
+}
+
+.nav-corporate-link:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: -4px;
+}
+
+/* Letras en ola */
+.nav-corporate-roll {
+  display: inline-flex;
+  height: 1.3em;
+  line-height: 1.3em;
+  overflow: hidden;
+}
+
+.nav-corporate-roll span {
+  text-shadow: 0 1.3em 0 var(--nv-accent);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 14ms);
+}
+
+@media (hover: hover) {
+  .nav-corporate-link:hover .nav-corporate-roll span {
+    transform: translateY(-1.3em);
+  }
+}
+
+.nav-corporate-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Celular: los anclajes se deslizan y Cerrar sesión queda siempre a la vista */
+@media (max-width: 640px) {
+  .nav-corporate {
+    gap: 18px;
+    font-size: 16px;
+  }
+  .nav-corporate-links + .nav-corporate-session {
+    padding-left: 18px;
+    border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-corporate-link::after,
+  .nav-corporate-roll span {
+    transition: none;
+  }
+}

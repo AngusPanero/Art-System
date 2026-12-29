@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&display=swap");
+
+/* fixed + inset 0: 100% de ancho y alto en cualquier pantalla, sin scroll */
+.home {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(20px, 5svh, 56px);
+  padding: calc(var(--nav-h, 56px) + 16px) max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-right)) max(clamp(20px, 4svh, 44px), env(safe-area-inset-bottom))
+    max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-left));
+  overflow: hidden;
+  background: var(--nv-bg);
+  color: var(--nv-fg);
+  font-family: "Funnel Display", system-ui, sans-serif;
+}
+
+/* Roseta de líneas: se dibuja al entrar y gira muy despacio */
+.home-rosette {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(108vw, 108svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.home-rosette g {
+  animation: home-turn 180s linear infinite;
+}
+
+.home-rosette ellipse {
+  fill: none;
+  stroke: var(--nv-accent);
+  stroke-width: 1.2;
+  opacity: 0.3;
+  stroke-dasharray: 1;
+  animation: home-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 45ms) both;
+}
+
+.home-title {
+  position: relative;
+  margin: 0;
+  /* el límite por alto evita que se corte en pantallas bajas o apaisadas */
+  font-size: min(17.6vw, 28svh);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.home-line {
+  display: block;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.home-line > span {
+  display: inline-block;
+  animation: home-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i) * 0.1s) both;
+}
+
+.home-foot {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.3;
+}
+
+.home-foot p {
+  margin: 0;
+}
+
+.home-foot p::first-letter {
+  text-transform: uppercase;
+}
+
+.home-enter {
+  padding: 4px 0;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(var(--nv-accent), var(--nv-accent)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-enter:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .home-enter:hover {
+    background-size: 40% 2px;
+  }
+}
+
+@keyframes home-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes home-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes home-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-rosette g,
+  .home-rosette ellipse,
+  .home-line > span {
+    animation: none;
+  }
+}

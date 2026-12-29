@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&display=swap");
+
+/* Mismo estilo que el Home: a pantalla completa y con los colores del último tema elegido */
+.log-corp {
+  --line: color-mix(in srgb, var(--nv-fg) 45%, transparent);
+  --mut: color-mix(in srgb, var(--nv-fg) 72%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 5svh, 56px);
+  padding: 0 max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-right)) max(clamp(16px, 3svh, 36px), env(safe-area-inset-bottom)) max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-left));
+  /* Solo se desplaza si no entra (teclado del celular abierto) */
+  overflow: hidden auto;
+  background: var(--nv-bg);
+  color: var(--nv-fg);
+  font: 400 17px/1.35 "Funnel Display", system-ui, sans-serif;
+  animation: log-corp-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.log-corp.is-exit {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.log-corp :where(*) {
+  box-sizing: border-box;
+}
+
+.log-corp :where(button, input) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.log-corp :where(button) {
+  cursor: pointer;
+}
+
+.log-corp button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.log-corp :is(a, button):focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 4px;
+}
+
+/* Fondo: la misma roseta del Home */
+.log-corp-rosette {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: max(108vw, 108svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.log-corp-rosette g {
+  animation: log-corp-turn 180s linear infinite;
+}
+
+.log-corp-rosette ellipse {
+  fill: none;
+  stroke: var(--nv-accent);
+  stroke-width: 1.2;
+  opacity: 0.22;
+}
+
+/* Barra: crédito y cerrar */
+.log-corp-bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: var(--nav-h, 56px);
+}
+
+.log-corp-brand,
+.log-corp-close,
+.log-corp-text {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(var(--nv-accent), var(--nv-accent)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.log-corp-brand,
+.log-corp-close {
+  padding: 8px 0;
+}
+
+/* Título */
+.log-corp-title {
+  position: relative;
+  flex: none;
+  margin: auto 0 0;
+  font-size: min(17.6vw, 25svh);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.log-corp-row {
+  display: block;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.log-corp-row > span {
+  display: inline-block;
+  animation: log-corp-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--i) * 0.1s) both;
+}
+
+/* Formulario: los campos en una sola línea, a todo el ancho */
+.log-corp-form {
+  position: relative;
+  flex: none;
+}
+
+.log-corp-fields {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  align-items: end;
+  gap: 20px clamp(20px, 3vw, 48px);
+}
+
+.log-corp-form.has-pin .log-corp-fields {
+  grid-template-columns: 1.3fr 1fr 0.7fr auto;
+}
+
+.log-corp-field {
+  position: relative;
+  min-width: 0;
+}
+
+.log-corp-field label {
+  display: block;
+  font-size: 15px;
+  color: var(--mut);
+}
+
+.log-corp-field input {
+  width: 100%;
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  font-size: clamp(19px, 1.6vw, 24px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.log-corp-field input:focus {
+  border-color: var(--nv-accent);
+  box-shadow: 0 1px 0 var(--nv-accent);
+}
+
+/* El autocompletado del navegador no pinta el campo de otro color */
+.log-corp-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--nv-fg);
+  caret-color: var(--nv-fg);
+  transition: background-color 99999s;
+}
+
+.log-corp-field:has(.log-corp-toggle) input {
+  padding-right: 76px;
+}
+
+.log-corp-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 52px;
+  font-size: 15px;
+  color: var(--mut);
+}
+
+.log-corp-pin {
+  animation: log-corp-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.log-corp-pin input {
+  letter-spacing: 0.5em;
+}
+
+.log-corp .log-corp-submit {
+  height: 52px;
+  padding: 0 34px;
+  background: var(--nv-fg);
+  color: var(--nv-bg);
+  font-weight: 500;
+  font-size: 18px;
+  transition: background-color 0.3s;
+}
+
+.log-corp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 28px;
+  min-height: 34px;
+  margin-top: 14px;
+}
+
+.log-corp-msg {
+  flex: 1 1 260px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.log-corp-msg.is-error {
+  color: color-mix(in srgb, #e5484d 62%, var(--nv-fg));
+}
+
+.log-corp-text {
+  padding: 4px 0;
+}
+
+@media (hover: hover) {
+  .log-corp-brand:hover,
+  .log-corp-close:hover,
+  .log-corp-text:not(:disabled):hover {
+    background-size: 100% 2px;
+  }
+  .log-corp-toggle:hover {
+    color: var(--nv-fg);
+  }
+  .log-corp .log-corp-submit:not(:disabled):hover {
+    background: var(--nv-accent);
+  }
+}
+
+@media (max-width: 760px) {
+  .log-corp-fields,
+  .log-corp-form.has-pin .log-corp-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .log-corp .log-corp-submit {
+    margin-top: 8px;
+  }
+}
+
+/* Celular acostado y pantallas muy bajas */
+@media (max-height: 460px) {
+  .log-corp {
+    gap: 12px;
+  }
+  .log-corp-title {
+    font-size: min(12vw, 20svh);
+  }
+}
+
+@keyframes log-corp-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes log-corp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes log-corp-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-corp,
+  .log-corp *,
+  .log-corp-rosette g {
+    animation: none !important;
+  }
+}
